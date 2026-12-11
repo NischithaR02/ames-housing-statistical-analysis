@@ -1,86 +1,32 @@
-# Ames Housing Statistical Analysis
+# Ames Housing Statistical Analysis (R)
 
-## Project Overview
+MSc Data Science and Analytics coursework, Cardiff University (73.3%).
 
-This project explores the Ames Housing dataset to identify factors influencing residential property prices using statistical analysis and modelling techniques in R.
+## Data
+2,930 house sales from Ames, Iowa, with 74 variables (the `ames` dataset from the modeldata package).
 
-The work was completed as part of the MSc Data Science and Analytics programme at Cardiff University.
-
----
-
-## Objectives
-
-- Perform exploratory data analysis (EDA)
-- Investigate housing price distributions
-- Conduct hypothesis testing on housing features
-- Analyse relationships between variables
-- Develop and evaluate regression models for house price prediction
-
----
+## Key findings
+- A multiple regression with 6 predictors explained **79%** of the variation in log sale price (R² 0.79).
+- It held up on unseen data: **R² 0.81** on a 20% test set, with a typical error of about **$35,000**.
+- Homes with central air sold for **$186k** on average, against **$102k** without (Welch t-test, p < 0.001).
+- Holding the other predictors fixed, each extra garage space went with about **10%** higher price, and central air with about **18.5%**.
+- Each extra 100 sq ft of living area went with about **3%** higher price.
+- Prices differed clearly across the 10 largest neighbourhoods (Kruskal-Wallis, p < 0.001). Median prices ranged from **$119,900** (Old Town) to **$317,750** (Northridge Heights).
+- Sale prices were right-skewed. A log-normal fit beat a normal fit on AIC, so the model uses log price.
+- Every VIF was below 2.1, so the predictors were not strongly correlated with each other.
 
 ## Methods
+EDA, distribution fitting (normal, log-normal, gamma), hypothesis tests (Welch t-test, Kruskal-Wallis with pairwise Wilcoxon), multiple linear regression, residual and Cook's distance diagnostics, 80/20 train-test split.
 
-### Exploratory Data Analysis
-- Data cleaning and preparation
-- Summary statistics
-- Distribution analysis
-- Correlation exploration
+## How to run
+Run the scripts in the `R` folder in order, from `00_setup.R` to `04_regression.R`. The setup script installs any missing packages and loads the data.
 
-### Statistical Analysis
-- Hypothesis testing
-- Distribution fitting
-- Regression modelling
-- Model diagnostics and validation
+## Files
+- `R/` analysis scripts 00 to 04
+- `Figures/` charts as PDF
 
----
-
-## Tools & Technologies
-
-- R
-- ggplot2
-- dplyr
-- Statistical Modelling
-- Linear Regression
-
----
-
-## Repository Structure
-
-```text
-R/
-├── 00_setup.R
-├── 01_exploration.R
-├── 02_distribution_analysis.R
-├── 03_hypothesis_testing.R
-└── 04_regression.R
-
-Figures/
-├── saleprice_vs_area
-├── saleprice_distribution_fits
-├── regression_residuals_vs_fitted
-├── regression_qqplot
-└── additional visualisations
-```
-
----
-
-## Key Findings
-
-- Property size was strongly associated with sale price.
-- Neighbourhood characteristics influenced housing values.
-- Overall property condition showed a positive relationship with sale price.
-- Regression analysis identified important predictors of residential property prices.
-
----
-
-## Sample Visualisations
-
-Visualisations used in the analysis are available in the Figures folder.
-
----
+## Tools
+R, tidyverse (dplyr, ggplot2), fitdistrplus, car, caret, modeldata
 
 ## Author
-
-**Nischitha Raveendra**  
-MSc Data Science and Analytics  
-Cardiff University
+Nischitha Raveendra, MSc Data Science and Analytics, Cardiff University
